@@ -48,8 +48,58 @@ for(const [id,delta] of [['prev',-1],['next',1]])$(id).addEventListener('click',
 $('form').addEventListener('submit',e=>{e.preventDefault();const data=YOKAI[ORDER[selected-1]];const value=$('guess').value.trim();if(!value)return;if(!data?.name){$('message').textContent="Ce Yo-kai n'a pas encore de réponse configurée. Tu pourras le débloquer quand nous ajouterons son énigme et son nom.";return}if([data.name,...(data.aliases||[])].some(answer=>norm(value)===norm(answer))){if(!unlocked.includes(selected)){unlocked.push(selected);localStorage.setItem('medallium-unlocked-v1',JSON.stringify(unlocked))}$('message').textContent='Bravo ! Yo-kai découvert !';setTimeout(showBook,850)}else{$('message').textContent='Ce n’est pas la bonne réponse. Réessaie !'}});progress();
 })();
 </script>
-<audio id="musiqueFond" src="musique.mp3" loop></audio>
+<audio id="musiqueFond"></audio>
 
+<script>
+const musiques = [
+    "musique1.mp3",
+    "musique2.mp3",
+    "musique3.mp3",
+    "musique4.mp3",
+    "musique5.mp3"
+];
+
+const musiqueFond = document.getElementById("musiqueFond");
+
+musiqueFond.volume = 0.3;
+
+let playlist = [];
+let indexMusique = 0;
+
+function melangerPlaylist() {
+    playlist = [...musiques];
+
+    for (let i = playlist.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [playlist[i], playlist[j]] = [playlist[j], playlist[i]];
+    }
+
+    indexMusique = 0;
+}
+
+function jouerMusique() {
+    musiqueFond.src = playlist[indexMusique];
+    musiqueFond.play().catch(console.error);
+}
+
+musiqueFond.addEventListener("ended", () => {
+    indexMusique++;
+
+    if (indexMusique >= playlist.length) {
+        melangerPlaylist();
+    }
+
+    jouerMusique();
+});
+
+melangerPlaylist();
+
+document.getElementById("cover").addEventListener("click", () => {
+    if (musiqueFond.paused) {
+        jouerMusique();
+    }
+});
+</script>
 <script>
 const musiqueFond = document.getElementById("musiqueFond");
 
