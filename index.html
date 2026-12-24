@@ -14,7 +14,7 @@ body{background:radial-gradient(ellipse at 50% 20%,#334d72,#0b1329 76%)}
 .riddle{background:#182d4c;color:#ffe9b6;border-color:#d0a557}.blank{background:#213b5b;border-color:#9c8557;color:#c4b58c}.message{color:#ffca83}.answer input{background:#fff7e3;color:#302218}
 </style><style>
 #musicGallery{display:none;max-width:1050px;margin:25px auto;padding:26px;background:linear-gradient(145deg,#1a3154,#101827);border:5px solid #cda55a;border-radius:24px;color:#fff1ca;box-shadow:0 15px 35px #0008;text-align:center}
-#musicGallery.active{display:block}#musicGallery h2{font-size:clamp(24px,4vw,38px);margin:0 0 10px}#musicGallery .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:24px 0}#musicGallery .track{padding:18px 12px;border:2px solid #bd914c;border-radius:16px;background:#243655}#musicGallery .track.lock{opacity:.62;filter:grayscale(.6)}#musicGallery .track strong{display:block;font-size:19px;margin:8px 0}#musicGallery .track button,#musicGalleryBack{border:1px solid #f2c46e;border-radius:9px;padding:10px 16px;background:#dcae58;color:#24170c;font-weight:700;cursor:pointer}#musicGallery .track button:disabled{opacity:.55;cursor:not-allowed}#musicGallery .track p{margin:7px 0;font-size:14px}#musicGallery .track button:focus-visible,#musicGalleryBack:focus-visible{outline:3px solid white}#musicGallery audio{width:min(100%,520px);margin:12px auto;display:block}#musicGalleryStatus{min-height:22px}
+#musicGallery.active{display:block}#musicGallery h2{font-size:clamp(24px,4vw,38px);margin:0 0 10px}#musicGallery .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:24px 0}#musicGallery .track{padding:18px 12px;border:2px solid #bd914c;border-radius:16px;background:#243655}#musicGallery .track.lock{opacity:1;filter:none;background:#080b13;border-color:#303747;color:#778094;box-shadow:none}#musicGallery .track.lock button{background:#303541;border-color:#444b58;color:#8e97a8}#musicGallery .track strong{display:block;font-size:19px;margin:8px 0}#musicGallery .track button,#musicGalleryBack{border:1px solid #f2c46e;border-radius:9px;padding:10px 16px;background:#dcae58;color:#24170c;font-weight:700;cursor:pointer}#musicGallery .track button:disabled{opacity:.55;cursor:not-allowed}#musicGallery .track p{margin:7px 0;font-size:14px}#musicGallery .track button:focus-visible,#musicGalleryBack:focus-visible{outline:3px solid white}#musicGallery audio{width:min(100%,520px);margin:12px auto;display:block}#musicGalleryStatus{min-height:22px}
 </style></head><body><main class="app"><h1>✦ Le Médallium ✦</h1><p class="subtitle">245 mystères à découvrir · ordre secret</p><div class="toolbar" id="toolbar"><span class="pill" id="progress">0 / 245 découverts</span><button id="home" class="hidden" type="button">⌂ Couverture</button></div><section class="book" id="book"><button class="cover" id="cover" type="button" aria-label="Ouvrir le Médallium"><span class="coverInner"><span class="symbol">✦</span><strong>MÉDALLIUM</strong><span>YO-KAI WATCH<br>Ouvrir le livre</span></span></button><div class="spread" id="spread"><div class="page left"><h2 id="leftTitle"></h2><div class="grid" id="leftGrid"></div></div><div class="page right"><h2 id="rightTitle"></h2><div class="grid" id="rightGrid"></div></div></div></section><nav class="navigation hidden" id="nav"><button id="prev" type="button">◀ Page précédente</button><span id="counter"></span><button id="next" type="button">Page suivante ▶</button></nav><section class="riddle" id="riddle"><button type="button" id="back">← Retour au Médallium</button><h2 id="riddleTitle"></h2><div class="blank" id="riddleText">L'énigme sera ajoutée ici prochainement.</div><form id="form"><label for="guess"><strong>Quel est le nom de ce Yo-kai ?</strong></label><div class="answer"><input id="guess" autocomplete="off" placeholder="Écris son nom ici…" required><button type="submit">Valider</button></div><p class="message" id="message" aria-live="polite"></p></form></section></main><section id="musicGallery" aria-label="Musiques des tribus"><h2>🎶 Les mélodies des tribus</h2><p>Découvre tous les Yo-kai d'une tribu pour débloquer sa musique !</p><div id="musicGalleryProgress"></div><div class="tracks" id="tribeTracks"></div><audio id="tribePlayer" controls preload="none"></audio><p id="musicGalleryStatus" aria-live="polite"></p><button type="button" id="musicGalleryBack">← Retour au Médallium</button></section><script>
 (()=>{'use strict';
 // À compléter progressivement : 1: {name:'Nom exact', image:'images/001.png', riddle:'Ton énigme'}
@@ -114,15 +114,15 @@ document.getElementById("cover").addEventListener("click", () => {
 (function(){
 'use strict';
 const tribes=[
- ['Mignons','./mignon.mp3',84,110,'💗'],
- ['Mystérieux','./mystérieux.mp3',28,56,'🔮'],
- ['Insaisissables','./insaisissable.mp3',189,213,'🐍'],
- ['Sombres','./sombre.mp3',136,161,'🌑'],
- ['Vaillants','./vaillant.mp3',1,27,'⚔️'],
- ['Sinistres','./sinistre.mp3',162,188,'👁️'],
- ['Bienveillants','./bienveillant.mp3',111,135,'🌿'],
- ['Costauds','./costaud.mp3',57,83,'🛡️'],
- ['Légendaires','./légendaire.mp3',214,218,'⭐']
+ ['Mignons','./mignon.MP3',84,110,'💗'],
+ ['Mystérieux','./mystérieux.MP3',28,56,'🔮'],
+ ['Insaisissables','./insaisissable.MP3',189,213,'🐍'],
+ ['Sombres','./sombre.MP3',136,161,'🌑'],
+ ['Vaillants','./vaillant.MP3',1,27,'⚔️'],
+ ['Sinistres','./sinistre.MP3',162,188,'👁️'],
+ ['Bienveillants','./bienveillant.MP3',111,135,'🌿'],
+ ['Costauds','./costaud.MP3',57,83,'🛡️'],
+ ['Légendaires','./légendaire.MP3',214,218,'⭐']
 ];
 const $=id=>document.getElementById(id);
 const player=$('tribePlayer');let playing=-1;
@@ -136,10 +136,10 @@ function showGallery(){
   const found=positions.filter(n=>unlocked.has(n)).length,complete=found===positions.length;
   if(complete)finished++;
   const card=document.createElement('article');card.className='track'+(complete?'':' lock');
-  const symbol=document.createElement('div');symbol.textContent=icon;symbol.style.fontSize='32px';
-  const title=document.createElement('strong');title.textContent=name;
-  const progress=document.createElement('p');progress.textContent=`${found} / ${positions.length} Yo-kai découverts`;
-  const button=document.createElement('button');button.type='button';button.disabled=!complete;button.textContent=complete?'▶ Écouter':'🔒 Verrouillée';
+  const symbol=document.createElement('div');symbol.textContent=complete?icon:"❔";symbol.style.fontSize='32px';
+  const title=document.createElement('strong');title.textContent=complete?name:"Tribu inconnue";
+  const progress=document.createElement('p');progress.textContent=complete?`${found} / ${positions.length} Yo-kai découverts`:"Découvre tous les Yo-kai de cette tribu";
+  const button=document.createElement('button');button.type='button';button.disabled=!complete;button.textContent=complete?'▶ Écouter':'🔒 Musique secrète';
   button.addEventListener('click',()=>{
    const bg=$('musiqueFond');if(bg&&!bg.paused)bg.pause();
    if(playing===idx&&!player.paused){player.pause();button.textContent='▶ Écouter';return}
